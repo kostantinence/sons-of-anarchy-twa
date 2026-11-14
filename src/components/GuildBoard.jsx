@@ -310,9 +310,9 @@ const handleDeletePost = async (id) => {
                       alt="Вложение" 
                       className="w-full h-auto max-h-[600px] object-contain mx-auto group-hover/img:scale-[1.02] transition-transform duration-500" 
                     />
-                    <div className="absolute bottom-2 right-2 bg-black/75 border border-zinc-700 px-2 py-0.5 rounded text-[10px] text-cyan-400 opacity-80 group-hover/img:opacity-100 transition-opacity">
+                    {/* <div className="absolute bottom-2 right-2 bg-black/75 border border-zinc-700 px-2 py-0.5 rounded text-[10px] text-cyan-400 opacity-80 group-hover/img:opacity-100 transition-opacity">
                       [ + УВЕЛИЧИТЬ ]
-                    </div>
+                    </div> */}
                   </div>
                 )}
               </div>
