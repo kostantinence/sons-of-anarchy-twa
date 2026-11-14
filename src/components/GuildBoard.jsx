@@ -12,6 +12,7 @@ export default function GuildBoard() {
   const [content, setContent] = useState('');
   const [type, setType] = useState('message');
   const [imageBase64, setImageBase64] = useState('');
+  const [selectedImage, setSelectedImage] = useState(null);
 
   // 1. Мониторинг сети, первичная загрузка и REAL-TIME подписка
   useEffect(() => {
@@ -124,7 +125,7 @@ export default function GuildBoard() {
       title,
       content,
       image: imageBase64 || null,
-      author: 'Оперативник',
+      author: '',
       pinned: false
     };
 
@@ -296,14 +297,14 @@ const handleDeletePost = async (id) => {
         {/* Изображение Base64 */}
         {post.image && (
           <div className="mt-3 overflow-hidden rounded border border-zinc-800/80 bg-black/40">
-            <img src={post.image} alt="Вложение" className="w-full max-h-44 object-cover hover:scale-105 transition-transform duration-500" />
+            <img src={post.image} alt="Вложение" className="w-full h-auto max-h-[600px] object-contain mx-auto group-hover/img:scale-[1.02] transition-transform duration-500" />
           </div>
         )}
       </div>
 
       {/* ПОДВАЛ КАРТОЧКИ: АВТОР И РЕАКЦИИ */}
       <div className="mt-4 pt-2.5 border-t border-zinc-800/40 flex items-center justify-between">
-        <span className="text-[9px] text-zinc-500 uppercase tracking-widest">// ОПЕРАТОР: <strong className="text-zinc-400 font-normal">{post.author}</strong></span>
+        <span className="text-[9px] text-zinc-500 uppercase tracking-widest"> {/* ОПЕРАТОР: */} <strong className="text-zinc-400 font-normal">{post.author}</strong></span>
         
         {/* НЕОНОВАЯ КНОПКА КИБЕР-ЛАЙКА */}
         {/* <button 

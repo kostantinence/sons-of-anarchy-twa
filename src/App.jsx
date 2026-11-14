@@ -10,7 +10,7 @@ import CyberVideoArchive from './components/CyberVideoArchive';
 import TerminalWidget from './TerminalWidget';
 import UnionChat from './components/UnionChat';
 // import PromoCodes from './components/PromoCodes';
-import AllianceHQ from './components/AllianceHQ';
+// import AllianceHQ from './components/AllianceHQ';
 import TempleTabs from './components/TempleTabs';
 import MainHeader from "./layout/Header/MainHeader";
 // import GameGuideDashboard from './components/GameGuideDashboard';
@@ -62,7 +62,7 @@ function App() {
 
   // Глобальный фикс: стейты для визуализации падения снега, глитчей и тоста копирования
   const [logoClass, setLogoClass] = useState('rainbow-text');
-  const [logoText, setLogoText] = useState("SONS OF ANARCHY");
+  const [logoText, setLogoText] = useState("SON ANT Z ROUTE");
   const [isGridVisible, setIsGridVisible] = useState(false);
   const [isCrtVisible, setIsCrtVisible] = useState(false);
   const [snowflakes, setSnowflakes] = useState([]);
@@ -328,7 +328,7 @@ function App() {
     clearInterval(snowIntervalRef.current);
     clearInterval(hackIntervalRef.current);
     setLogoClass('rainbow-text');
-    setLogoText("SONS OF ANARCHY");
+    setLogoText("SON ANT Z ROUTE");
     setIsGridVisible(false);
     setIsCrtVisible(false);
     setSnowflakes([]);
@@ -719,7 +719,7 @@ function App() {
       <MainHeader activeEventIndex={activeEventIndex} logoClass={logoClass} />
       <TempleTabs activeTabId={activeTabId} handleTabClick={handleTabClick} />
       {/* <PromoCodes promoCodes={promoCodes} logoClass={logoClass} handleCopyCode={handleCopyCode} isValidCode={isValidCode} /> */}
-      <AllianceHQ />
+      {/* <AllianceHQ /> */}
       <div className="col-span-full w-full relative z-50">
         {/* <GameGuideDashboard /> */}
       </div>
