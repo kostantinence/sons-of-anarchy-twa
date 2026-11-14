@@ -13,6 +13,7 @@ export default function GuildBoard() {
   const [type, setType] = useState('message');
   const [imageBase64, setImageBase64] = useState('');
   const [selectedImage, setSelectedImage] = useState(null);
+  const [rotation, setRotation] = useState(0);
 
   // 1. Мониторинг сети, первичная загрузка и REAL-TIME подписка
   useEffect(() => {
@@ -263,62 +264,117 @@ const handleDeletePost = async (id) => {
       {loading ? (
         <div className="text-center text-xs text-zinc-500 animate-pulse uppercase tracking-widest">// Считывание протоколов доски...</div>
       ) : (
-<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-  {posts.map(post => (
-    <div key={post.id} className="border border-zinc-800 bg-zinc-900/10 p-4 rounded-xl flex flex-col justify-between hover:border-zinc-700 transition-all duration-300 relative group shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]">
-      
-      {/* КНОПКА УДАЛЕНИЯ ПОСТА [ X ] */}
-      <button 
-        onClick={() => handleDeletePost(post.id)}
-        className="absolute top-3 right-3 text-zinc-600 hover:text-red-400 font-bold transition-colors text-xs px-1.5 py-0.5 border border-transparent hover:border-red-500/30 hover:bg-red-950/20 rounded uppercase tracking-tighter"
-        title="Удалить запись"
-      >
-        [ x ]
-      </button>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 items-start">
+          {posts.map(post => (
+            <div key={post.id} className="border border-zinc-800 bg-zinc-900/10 p-4 rounded-xl flex flex-col justify-between hover:border-zinc-700 transition-all duration-300 relative group shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]">
+              
+              {/* КНОПКА УДАЛЕНИЯ ПОСТА [ X ] */}
+              <button 
+                onClick={() => handleDeletePost(post.id)}
+                className="absolute top-3 right-3 text-zinc-600 hover:text-red-400 font-bold transition-colors text-xs px-1.5 py-0.5 border border-transparent hover:border-red-500/30 hover:bg-red-950/20 rounded uppercase tracking-tighter"
+                title="Удалить запись"
+              >
+                [ x ]
+              </button>
 
-      <div>
-        {/* Шапка карточки */}
-        <div className="text-[10px] text-zinc-500 flex gap-2 uppercase tracking-wider">
-          <span className="text-amber-500/80">{post.type}</span>
-          <span>•</span>
-          <span>{new Date(post.created_at).toLocaleDateString()}</span>
+              <div>
+                {/* Шапка карточки */}
+                <div className="text-[10px] text-zinc-500 flex gap-2 uppercase tracking-wider">
+                  <span className="text-amber-500/80">{post.type}</span>
+                  <span>•</span>
+                  <span>{new Date(post.created_at).toLocaleDateString()}</span>
+                </div>
+
+                {/* Заголовок */}
+                <h4 className="text-sm font-bold text-white mt-2 uppercase tracking-wide border-b border-zinc-800/60 pb-1 pr-6">
+                  {post.title}
+                </h4>
+
+                {/* Содержимое */}
+                <p className="text-xs text-zinc-400 mt-2 whitespace-pre-wrap leading-relaxed">
+                  {post.content}
+                </p>
+
+                {/* Изображение Base64 (полная высота + клик для увеличения) */}
+                {post.image && (
+                  <div 
+                    onClick={() => {
+                      setSelectedImage(post.image);
+                      setRotation(0);
+                    }}
+                    className="mt-3 overflow-hidden rounded border border-zinc-800/80 bg-black/40 cursor-zoom-in relative group/img"
+                    title="Нажмите, чтобы увеличить снимок"
+                  >
+                    <img 
+                      src={post.image} 
+                      alt="Вложение" 
+                      className="w-full h-auto max-h-[600px] object-contain mx-auto group-hover/img:scale-[1.02] transition-transform duration-500" 
+                    />
+                    <div className="absolute bottom-2 right-2 bg-black/75 border border-zinc-700 px-2 py-0.5 rounded text-[10px] text-cyan-400 opacity-80 group-hover/img:opacity-100 transition-opacity">
+                      [ + УВЕЛИЧИТЬ ]
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* ПОДВАЛ КАРТОЧКИ: АВТОР И РЕАКЦИИ */}
+              <div className="mt-4 pt-2.5 border-t border-zinc-800/40 flex items-center justify-between">
+                <span className="text-[9px] text-zinc-500 uppercase tracking-widest">
+                  {/* ОПЕРАТОР: */} <strong className="text-zinc-400 font-normal">{post.author}</strong>
+                </span>
+                
+                {/* НЕОНОВАЯ КНОПКА КИБЕР-ЛАЙКА */}
+                {/* <button 
+                  onClick={() => handleLikePost(post.id, post.likes)}
+                  className="flex items-center gap-1.5 text-[10px] text-cyan-400 border border-cyan-500/30 bg-cyan-950/10 hover:bg-cyan-500 hover:text-black px-2.5 py-1 rounded transition-all active:scale-95 tracking-widest font-bold"
+                >
+                  <span>🔥</span>
+                  <span>{(post.likes || 0)}</span>
+                </button> */}
+              </div>
+
+            </div>
+          ))}
         </div>
+      )}
 
-        {/* Заголовок */}
-        <h4 className="text-sm font-bold text-white mt-2 uppercase tracking-wide border-b border-zinc-800/60 pb-1 pr-6">
-          {post.title}
-        </h4>
-
-        {/* Содержимое */}
-        <p className="text-xs text-zinc-400 mt-2 whitespace-pre-wrap leading-relaxed">
-          {post.content}
-        </p>
-
-        {/* Изображение Base64 */}
-        {post.image && (
-          <div className="mt-3 overflow-hidden rounded border border-zinc-800/80 bg-black/40">
-            <img src={post.image} alt="Вложение" className="w-full h-auto max-h-[600px] object-contain mx-auto group-hover/img:scale-[1.02] transition-transform duration-500" />
-          </div>
-        )}
-      </div>
-
-      {/* ПОДВАЛ КАРТОЧКИ: АВТОР И РЕАКЦИИ */}
-      <div className="mt-4 pt-2.5 border-t border-zinc-800/40 flex items-center justify-between">
-        <span className="text-[9px] text-zinc-500 uppercase tracking-widest"> {/* ОПЕРАТОР: */} <strong className="text-zinc-400 font-normal">{post.author}</strong></span>
-        
-        {/* НЕОНОВАЯ КНОПКА КИБЕР-ЛАЙКА */}
-        {/* <button 
-          onClick={() => handleLikePost(post.id, post.likes)}
-          className="flex items-center gap-1.5 text-[10px] text-cyan-400 border border-cyan-500/30 bg-cyan-950/10 hover:bg-cyan-500 hover:text-black px-2.5 py-1 rounded transition-all active:scale-95 tracking-widest font-bold"
+      {/* МОДАЛЬНОЕ ОКНО ПОЛНОЭКРАННОГО ПРОСМОТРА ФОТО С ПОВОРОТОМ */}
+      {selectedImage && (
+        <div 
+          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out"
         >
-          <span>🔥</span>
-          <span>{(post.likes || 0)}</span>
-        </button> */}
-      </div>
+          <div 
+            onClick={(e) => e.stopPropagation()} 
+            className="relative max-w-5xl w-full flex flex-col items-center cursor-default"
+          >
+            {/* Панель управления сверху: Поворот и Закрытие */}
+            <div className="self-end mb-3 flex gap-2 z-10">
+              <button
+                onClick={() => setRotation((prev) => (prev + 90) % 360)}
+                className="text-xs font-bold uppercase tracking-widest text-cyan-400 hover:text-black border border-cyan-500/50 hover:bg-cyan-400 bg-zinc-950 px-3 py-1.5 rounded transition-colors"
+              >
+                [ ↻ ПОВЕРНУТЬ 90° ]
+              </button>
+              <button
+                onClick={() => setSelectedImage(null)}
+                className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-amber-400 border border-zinc-700 hover:border-amber-500 bg-zinc-950 px-3 py-1.5 rounded transition-colors"
+              >
+                [ ЗАКРЫТЬ X ]
+              </button>
+            </div>
 
-    </div>
-  ))}
-</div>
+            {/* Контейнер с самой картинкой */}
+            <div className="flex items-center justify-center overflow-hidden max-h-[80vh] w-full">
+              <img 
+                src={selectedImage} 
+                alt="Полноэкранный снимок" 
+                style={{ transform: `rotate(${rotation}deg)` }}
+                className="max-h-[75vh] max-w-[75vw] rounded-xl border border-zinc-700 shadow-2xl object-contain transition-transform duration-300"
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
