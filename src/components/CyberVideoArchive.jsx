@@ -159,7 +159,10 @@ const FILE_TREE = {
       type: "folder",
       children: [
         { id: 901, name: "🍿 фильм Назад в сперанцу 1", type: "file", url: "https://www.youtube.com/embed/mnhivJjrp0o?si=tsmV1GHNBuuiIagb" },
-        { id: 902, name: "🎬 Фильм: Слезы Стали (HLS)", type: "file", url: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" }
+        { id: 902, name: "🎬 Фильм: Слезы Стали (HLS)", type: "file", url: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
+        { id: 903, name: "🎬 КОВЧЕГ-7 | Эпизод 1 — Научно-фантастический ИИ-сериал в 4K", type: "file", url: "https://www.youtube.com/embed/VCBFFRXw32A?si=4G5YINBPFcj7I_1U" },
+        { id: 904, name: "🎬 КОВЧЕГ-7 | Эпизод 2 — Научно-фантастический ИИ-сериал в 4K", type: "file", url: "https://www.youtube.com/embed/ChvIrwPBdS8?si=_3sW2ByCsrZya0-P" },
+        { id: 905, name: "🎬 The Finished World | Пилотная серия — ретрофутуристическая постъядерная фантастика", type: "file", url: "https://www.youtube.com/embed/RpD7h3b3XDE?si=xWP1sBTpw067iAXm" }
       ]
     }
   ]
