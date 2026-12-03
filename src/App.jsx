@@ -19,8 +19,11 @@ import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom';
 import ReloadPrompt from './components/ReloadPrompt'; // Импортируем
 import GuildBoard from './components/GuildBoard';
 import bgImage from './assets/images/bg.webp';
+import morningBg from './assets/images/morning-bg.webp';
 import dayBg from './assets/images/day-bg.webp';
+import eveningBg from './assets/images/evening-bg.webp';
 import nightBg from './assets/images/night-bg.webp';
+
 
 const socket = io("https://soa-backend.onrender.com");
 
@@ -162,13 +165,19 @@ function App() {
 
   // Эффект Б: Логика вычисления времени суток и циклов ивентов (Изолированный)
   useEffect(() => {
-        function updateBackground() {
+    function updateBackground() {
       const hour = new Date().getHours();
-      if (hour >= 8 && hour < 20) {
-        // Для дневного времени суток:
+      if (hour >= 6 && hour < 12) {
+        // Для утреннего времени суток (06:00 - 11:59):
+        setBgStyle({ backgroundImage: `url(${morningBg})`, opacity: "0.55" });
+      } else if (hour >= 12 && hour < 18) {
+        // Для дневного времени суток (12:00 - 17:59):
         setBgStyle({ backgroundImage: `url(${dayBg})`, opacity: "0.6" });
+      } else if (hour >= 18 && hour < 23) {
+        // Для вечернего времени суток (18:00 - 22:59):
+        setBgStyle({ backgroundImage: `url(${eveningBg})`, opacity: "0.5" });
       } else {
-        // Для ночного времени суток:
+        // Для ночного времени суток (23:00 - 05:59):
         setBgStyle({ backgroundImage: `url(${nightBg})`, opacity: "0.4" });
       }
     }
