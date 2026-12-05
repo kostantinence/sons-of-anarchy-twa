@@ -238,7 +238,8 @@ export default function CyberVideoArchive() {
     "The-Prodigy": false,
   });
 
-  const currentTrack = FLAT_PLAYLIST[currentTrackIndex];
+  // const currentTrack = FLAT_PLAYLIST[currentTrackIndex];
+  const currentTrack = FLAT_PLAYLIST[currentTrackIndex] || FLAT_PLAYLIST[0] || { name: 'Загрузка...', url: '' };
 
   // Автоматический детектор: проверяет, является ли ссылка внешним плеером-виджетом
   const isEmbed = currentTrack?.url && (
@@ -252,6 +253,12 @@ export default function CyberVideoArchive() {
   // Сохраняем выбранный трек при изменении
   // Синхронизация и принудительное включение звука при смене трека
   useEffect(() => {
+        // Если индекс вышел за пределы списка, сбрасываем его в 0
+    if (FLAT_PLAYLIST.length > 0 && !FLAT_PLAYLIST[currentTrackIndex]) {
+      setCurrentTrackIndex(0);
+      return;
+    }
+
     localStorage.setItem('soa_player_track_index', currentTrackIndex);
     
     const video = videoRef.current;
