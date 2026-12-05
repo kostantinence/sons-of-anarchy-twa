@@ -148,7 +148,7 @@ const FILE_TREE = {
           name: "Форсаж",
           type: "folder",
           children: [
-            { id: 911, name: "🎬 Форсаж 8", type: "file", url: "https://www.youtube.com/embed/sAbsS4LkUoI?si=YEf-xd5TFyMpx9pq" }
+            { id: 958, name: "🎬 Форсаж 8", type: "file", url: "https://www.youtube.com/embed/sAbsS4LkUoI?si=YEf-xd5TFyMpx9pq" }
           ]
         },
         {
@@ -156,7 +156,7 @@ const FILE_TREE = {
           name: "СудьяДред",
           type: "folder",
           children: [
-            { id: 912, name: "🎬 Судья Дредд", type: "file", url: "https://www.youtube.com/embed/38_YP_2Sp6o?si=QqYfBVniu-clcyVK" }
+            { id: 959, name: "🎬 Судья Дредд", type: "file", url: "https://www.youtube.com/embed/38_YP_2Sp6o?si=QqYfBVniu-clcyVK" }
           ]
         }
       ]
@@ -168,14 +168,13 @@ const FILE_TREE = {
       children: [
         { id: 901, name: "🍿 фильм Назад в сперанцу 1", type: "file", url: "https://www.youtube.com/embed/mnhivJjrp0o?si=tsmV1GHNBuuiIagb" },
         // { id: 902, name: "🎬 Фильм: Слезы Стали (HLS)", type: "file", url: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
-        { id: 903, name: "🎬 КОВЧЕГ-7 | Эпизод 1 — Научно-фантастический ИИ-сериал в 4K", type: "file", url: "https://www.youtube.com/embed/VCBFFRXw32A?si=4G5YINBPFcj7I_1U" },
-        { id: 904, name: "🎬 КОВЧЕГ-7 | Эпизод 2 — Научно-фантастический ИИ-сериал в 4K", type: "file", url: "https://www.youtube.com/embed/ChvIrwPBdS8?si=_3sW2ByCsrZya0-P" },
+        // { id: 903, name: "🎬 КОВЧЕГ-7 | Эпизод 1 — Научно-фантастический ИИ-сериал в 4K", type: "file", url: "https://www.youtube.com/embed/VCBFFRXw32A?si=4G5YINBPFcj7I_1U" },
+        // { id: 904, name: "🎬 КОВЧЕГ-7 | Эпизод 2 — Научно-фантастический ИИ-сериал в 4K", type: "file", url: "https://www.youtube.com/embed/ChvIrwPBdS8?si=_3sW2ByCsrZya0-P" },
         { id: 905, name: "🎬 The Finished World | Пилотная серия — ретрофутуристическая постъядерная фантастика", type: "file", url: "https://www.youtube.com/embed/RpD7h3b3XDE?si=xWP1sBTpw067iAXm" },
-        { id: 906, name: "🎬 Мир после Третьей мировой войны | Научно-фантастический короткометражный фильм", type: "file", url: "https://www.youtube.com/embed/BZkPquCm6v8?si=9jdG0LRYs_F9a4wM" },
-        { id: 907, name: "🎬 HYPERBURN | Sci-Fi Short Film | DUST", type: "file", url: "https://www.youtube.com/embed/JiGrx-9RDYw?si=t1yZ3ECUxBQkuEFe" },
-        { id: 908, name: "🎬 ICE - A Thousand Suns / Episode 1", type: "file", url: "https://www.youtube.com/embed/RXaVgAxtYFI?si=LMjJH69xqS0A0x_v" },
-        { id: 909, name: "🎬 Forever Inside | Sci-Fi Short Film", type: "file", url: "https://www.youtube.com/embed/hD3yx5-27dg?si=N8vh_KpqcntJRdQE" },
-        { id: 910, name: "🎬 ИИ: (2026–2100) Короткометражный фильм · Фантастика, будущее. Часть 2", type: "file", url: "https://www.youtube.com/embed/EuAKLsEQlJY?si=7ScYs7mCogEM0PQg" }
+        { id: 906, name: "🎬 ИИ: (2026–2100) Короткометражный фильм · Фантастика, будущее. Часть 2", type: "file", url: "https://www.youtube.com/embed/EuAKLsEQlJY?si=7ScYs7mCogEM0PQg" },
+        { id: 907, name: "🎬 ICE - A Thousand Suns / Episode 1", type: "file", url: "https://www.youtube.com/embed/RXaVgAxtYFI?si=LMjJH69xqS0A0x_v" },
+        { id: 909, name: "🎬 Kung Fury (Кунг Фьюри)", type: "file", url: "https://www.youtube.com/embed/DGbHRe86spA?si=R4OUgHJLFI1Xej_i" },
+        { id: 910, name: "🎬 LOGAN THE WOLF | РОСОМАХА", type: "file", url: "https://www.youtube.com/embed/TLPHH1gofec?si=j5EpXxIsXFudaK6V" }
       ]
     }
   ]

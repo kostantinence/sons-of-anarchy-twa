@@ -169,16 +169,16 @@ function App() {
       const hour = new Date().getHours();
       if (hour >= 6 && hour < 12) {
         // Для утреннего времени суток (06:00 - 11:59):
-        setBgStyle({ backgroundImage: `url(${morningBg})`, opacity: "0.55" });
+        setBgStyle({ backgroundImage: `url(${morningBg})`, opacity: "0.75" });
       } else if (hour >= 12 && hour < 18) {
         // Для дневного времени суток (12:00 - 17:59):
-        setBgStyle({ backgroundImage: `url(${dayBg})`, opacity: "0.6" });
+        setBgStyle({ backgroundImage: `url(${dayBg})`, opacity: "0.8" });
       } else if (hour >= 18 && hour < 23) {
         // Для вечернего времени суток (18:00 - 22:59):
-        setBgStyle({ backgroundImage: `url(${eveningBg})`, opacity: "0.5" });
+        setBgStyle({ backgroundImage: `url(${eveningBg})`, opacity: "0.7" });
       } else {
         // Для ночного времени суток (23:00 - 05:59):
-        setBgStyle({ backgroundImage: `url(${nightBg})`, opacity: "0.4" });
+        setBgStyle({ backgroundImage: `url(${nightBg})`, opacity: "0.6" });
       }
     }
 
