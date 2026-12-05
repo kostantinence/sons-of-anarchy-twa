@@ -563,7 +563,7 @@ export default function CyberVideoArchive() {
           {/* Ваша анимированная бегущая строка названия трека */}
           <div className="w-[70%] overflow-hidden relative h-4 select-none text-left">
             <div className="animate-[soaMarquee_15s_linear_infinite] whitespace-nowrap absolute will-change-transform inline-block text-[11px] font-mono tracking-wide text-soa-gold drop-shadow-[0_0_4px_rgba(212,175,55,0.4)] left-0">
-              {currentTrack.name} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {currentTrack.name}
+              {currentTrack?.name || 'Без названия'} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {currentTrack?.name || 'Без названия'}
             </div>
           </div>
           {/* Цифровой таймер хронометража */}
